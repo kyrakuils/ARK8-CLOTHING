@@ -2,7 +2,6 @@ body {
     background-color: var(--background-color);
 }
 
-/*  logo dark/light mode geven met: filter: invert(1); */
 h1,
 h2,
 p,
