@@ -1,0 +1,451 @@
+/* --- ALLE CUSTOM PROPERTIES --- */
+
+/* fonts */
+@font-face {
+  font-family: "ark8-regular";
+  src: url(../font/FKGroteskMono-Regular.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "ark8-extralight";
+  src: url(../font/TimesNow-ExtraLight.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "ark8-semilight";
+  src: url(../font/TimesNow-SemiLight.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "ark8-klarna";
+  src: url(../font/KlarnaHeadline.woff2) format("woff2");
+}
+
+/* colors */
+:root {
+  --color-text: #9D9688;
+  --secondarycolor-text: #000;
+  --main-color: #fff;
+  --background-color: #E9E6E1;
+  --hover-color: #FFB000;
+  --color-text-darkgrey: #38352E;
+  --color-mediumGrey: #9D9688;
+  /* deze blijft altijd wit */
+  --altijdwit: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #626977;
+    --secondarycolor-text: #fff;
+    --main-color: #000000;
+    --background-color: #16191E;
+    --color-text-darkgrey: #C7CAD1;
+    --color-mediumGrey: #626977;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* niet scrollen naar links/rechts */
+html,
+body {
+  overflow-x: hidden;
+
+  scroll-behavior: smooth;
+  scroll-padding-top: 4em;
+  /* zorgt ervoor dat je smooth door de pagina kan tabben */
+}
+
+.skip-link {
+  color: var(--secondarycolor-text);
+  text-transform: uppercase;
+
+  position: absolute;
+  padding: 1em 2em;
+  background-color: var(--main-color);
+  z-index: 1000;
+
+  transform: translateY(-100%);
+  /* begint buiten het scherm */
+  transition: transform 0.3s ease-in-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  /* beweegt naar binnen als de link in focus is */
+}
+
+a:focus {
+    outline: none;  
+    border: 0.12em solid var(--secondarycolor-text); 
+}
+
+/* verborgen h1, maar leesbaar voor screenreaders */
+header h1 {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* --- HEADER + NAV MENU --- */
+
+header img {
+  width: 7.1em;
+  position: relative;
+  padding: 1.2em 0 0 1em;
+  z-index: 300;
+  fill: var(--altijdwit);
+}
+
+/* header boven de hero images */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+}
+
+/* hamburger menu met student assistent gemaakt */
+nav {
+  display: grid;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+
+  padding: 0.75em;
+}
+
+@media (width > 60em) {
+  nav {
+    grid-template-columns: 1fr fit-content(40%) 1fr;
+  }
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.7em;
+  padding: 0.5em;
+}
+
+nav ul:first-of-type {
+  grid-column: 3 / 4;
+  /* de ruimte innemen van lijn 3 tot 4 */
+  justify-self: flex-end;
+}
+
+nav ul li {
+  border-radius: 0.25em;
+  padding: 0.5em 0.875em;
+  background-color: var(--main-color);
+}
+
+header>nav>ul:nth-of-type(1) li:hover {
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+nav ul li a {
+  color: var(--secondarycolor-text);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+nav ul li:nth-of-type(1) a:active,
+nav ul li:nth-of-type(2) a:active {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+
+/* hamburger menu ish */
+nav div {
+  display: grid;
+
+  grid-template-rows: 1fr 1fr max-content;
+  grid-template-columns: 1fr max-content;
+
+  background-color: var(--main-color);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: .9em;
+  padding: .8em;
+  border-radius: .3em;
+
+  /* dit is voor de transition: */
+  opacity: 0;
+  /* het begint onzichtbaar */
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* wanneer die open is dan gebeurt er dit: */
+nav div.is-open {
+  opacity: 1;
+  /* maakt het weer zichtbaar */
+  transform: translateY(0);
+  visibility: visible;
+}
+
+nav div.is-open ul {
+  justify-self: start;
+  grid-column-start: 1;
+}
+
+header:has(.is-open) img {
+  opacity: 0;
+  visibility: hidden;
+  /* logo niet zichtbaar maken */
+}
+
+nav div button {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+
+  z-index: 200;
+  width: 100%;
+  height: 2em;
+
+  border: none;
+  background: none;
+  grid-row-start: 1;
+
+  font-size: .83em;
+  color: var(--secondarycolor-text);
+  font-family: "ark8-regular", sans-serif;
+  text-transform: uppercase;
+
+  grid-column: 2 / 4;
+}
+
+nav div button:hover {
+  cursor: pointer;
+}
+
+nav div ul {
+  display: flex;
+  flex-direction: column;
+  grid-row-start: 1;
+  grid-column-start: 1;
+  margin: 7em 0 0 0;
+  /* margin toevoegen */
+}
+
+nav div a {
+  color: var(--secondarycolor-text);
+  font-size: 0.8em;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+
+  grid-row-start: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+nav div a:hover {
+  color: var(--hover-color);
+}
+
+nav div ul a {
+  font-family: "ark8-semilight", sans-serif;
+  text-transform: capitalize;
+  font-size: 1.3em;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+/* voordat de menu open is kan je hoveren over de   
+   log in, bag/0 en menu en dan gebeurt er dit: */
+nav>ul li:hover {
+  background-color: var(--secondarycolor-text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+nav>ul li a:hover {
+  color: var(--main-color);
+}
+
+nav ul:nth-of-type(2) {
+  display: none;
+}
+
+@media (width > 85em) {
+  nav ul:nth-of-type(2) {
+    display: flex;
+    grid-column: 2 / 3;
+    /* de ruimte innemen van lijn 2 tot 3 */
+    grid-row: 1 / 2;
+    /* forceren om op de eerste rij te blijven, anders verspringt die */
+  }
+}
+
+/* --- FOOTER --- */
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* twee kolommen */
+  gap: 2em;
+  padding-inline: 1.5em;
+
+  font-family: "ark8-regular", sans-serif;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+footer ul {
+  list-style: none;
+}
+
+/* voor de systeeminformatie */
+footer aside {
+  grid-area: 1 / 1 / 2 / 3;
+
+  color: var(--color-text-darkgrey);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+footer aside ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+footer aside ul li:nth-of-type(1) {
+  /* tijd */
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+footer aside ul li:nth-of-type(2) {
+  /* platform:macos */
+  grid-area: 1 / 2 / 2 / 3;
+  text-align: right;
+}
+
+footer aside ul li:nth-of-type(3) {
+  /* cursor */
+  grid-area: 2 / 1 / 3 / 2;
+}
+
+footer aside ul li:nth-of-type(4) {
+  /* timezone */
+  grid-area: 2 / 2 / 3 / 3;
+  text-align: right;
+}
+
+/* hoofdmenu */
+footer ul:nth-of-type(1) {
+  display: grid;
+  grid-area: 2 / 1 / 3 / 2;
+  gap: 0.5em;
+}
+
+/* socials */
+footer ul:nth-of-type(2) {
+  display: grid;
+  grid-area: 2 / 2 / 3 / 3;
+  gap: 0.5em;
+  text-align: right;
+}
+
+footer>ul:nth-of-type(1) li,
+footer ul:nth-of-type(2) li {
+  background-color: var(--main-color);
+  color: var(--main-color);
+  border-radius: 0.3em;
+
+  padding: 0.5em 1em 0.5em 1em;
+  justify-self: start;
+}
+
+footer ul:nth-of-type(2) li {
+  justify-self: end;
+  /* zodat de tweede ul li aan de rechterkant (end) komt te staan */
+}
+
+footer>ul li a {
+  color: var(--color-text-darkgrey);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+footer>ul li a:hover {
+  color: var(--main-color);
+}
+
+footer>ul:nth-of-type(1) li:hover,
+footer ul:nth-of-type(2) li:hover {
+  background-color: var(--secondarycolor-text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+footer p {
+  display: grid;
+  grid-area: 3 / 1 / 4 / 2;
+  align-self: end;
+}
+
+footer ul:nth-of-type(3) {
+  display: grid;
+  grid-area: 3 / 2 / 4 / 3;
+  gap: 1em;
+  text-align: right;
+}
+
+@media (width > 48em) {
+  footer ul:nth-of-type(3) {
+    display: flex;
+    /* zo gaat de a's naast elkaar staan ipv onder elkaar */
+    justify-content: flex-end;
+    gap: 1em;
+  }
+}
+
+footer ul:nth-of-type(3) a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+
+footer ul:nth-of-type(3) a:hover {
+  background-color: var(--main-color);
+  color: var(--secondarycolor-text);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+footer p {
+  font-family: "ark8-regular", sans-serif;
+  color: var(--color-text);
+  text-transform: uppercase;
+}

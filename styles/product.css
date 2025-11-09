@@ -1,0 +1,530 @@
+body {
+    background-color: var(--background-color);
+}
+
+/*  logo dark/light mode geven met: filter: invert(1); */
+h1,
+h2,
+p,
+a {
+    font-family: "ark8-regular", sans-serif;
+}
+
+/* shop en sweatshirts & hoodies */
+header>ul {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 1.5em;
+    gap: 0.5em;
+
+    list-style: none;
+}
+
+@media (width > 48em) {
+    header>ul {
+        flex-direction: row;
+        /* shop en sweatshirts & hoodies komen naast elkaar als het scherm groter word */
+    }
+}
+
+header>ul li a {
+    color: var(--secondarycolor-text);
+    font-family: "ark8-regular", sans-serif;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+header>ul li a:hover {
+    text-decoration: underline;
+    background-color: var(--main-color);
+}
+
+/* ---- EERSTE GEDEELTE VAN DE TWEEDE PAGINA ---- */
+
+/* product image */
+main>img:nth-of-type(1) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+}
+
+/* tweede product imgage eerst ontzichtbaar */
+main>img:nth-of-type(2) {
+    visibility: hidden;
+    display: none;
+}
+
+@media (width > 48em) {
+    main>img:nth-of-type(1) {
+        width: 80%;
+        justify-self: center;
+    }
+}
+
+@media (width > 85em) {
+    main>img:nth-of-type(1) {
+        width: 38%;
+        display: block;
+        margin: 0 auto;
+    }
+
+    main>img:nth-of-type(2) {
+        visibility: visible;
+        /* tweede product imgage zichtbaar */
+        width: 38%;
+        display: block;
+        margin: 0 auto;
+    }
+
+}
+
+/* about the product */
+summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1em;
+    padding: 1em 0 0 1.5em;
+
+    cursor: pointer;
+}
+
+@media (width > 48em) {
+    summary {
+        /* lijst in het midden als het scherm groter is dan 60em */
+        width: 100%;
+        justify-self: center;
+    }
+
+    details {
+        /* tekst in het midden als je op + klikt als het scherm groter is dan 60em */
+        width: 50%;
+        justify-self: center;
+    }
+}
+
+@media (width > 85em) {
+    summary {
+        display: none;
+        /* zorgt ervoor dat de lijst niet zichtbaar is op laptop scherm */
+    }
+}
+
+summary h2 {
+    font-size: 0.9em;
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+summary h2 a {
+    color: var(--secondarycolor-text);
+    text-decoration: none;
+}
+
+summary::after {
+    content: "[+]";
+    /* button met content gedaan voor het lijstje */
+    color: var(--secondarycolor-text);
+    font-family: "ark8-regular", sans-serif;
+    font-size: 0.9em;
+    font-weight: 300;
+
+    justify-self: end;
+    padding: 0 1.5em 0 0;
+}
+
+/* verander naar min wanneer open */
+details[open]>summary::after {
+    content: "[-]";
+}
+
+details>p:nth-of-type(1) {
+    color: var(--secondarycolor-text);
+    font-family: "ark8-semilight", sans-serif;
+    font-size: 1.2em;
+    font-weight: 300;
+    line-height: 1.25;
+
+    width: 80%;
+    padding: 0.6em 0 0 1.2em;
+}
+
+details>p:nth-of-type(2) {
+    color: var(--secondarycolor-text);
+    font-family: "ark8-semilight", sans-serif;
+    font-size: 1.2em;
+    font-weight: 300;
+    line-height: 1.25;
+
+    width: 80%;
+    padding: 0.6em 0 0 1.2em;
+}
+
+details>p a {
+    font-family: "ark8-semilight", sans-serif;
+    color: var(--secondarycolor-text);
+    font-size: 1em;
+
+    display: block;
+}
+
+/* ---- TWEEDE GEDEELTE VAN DE TWEEDE PAGINA ---- */
+
+section:nth-of-type(1) ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 15em;
+    gap: 0.6em;
+    padding: 1.5em 0 0 0;
+
+    overflow-x: auto;
+    /* horizontale scroll */
+
+    list-style: none;
+}
+
+@media (width> 48em) {
+    section:nth-of-type(1) ul {
+        grid-auto-columns: 20em;
+        gap: 1em;
+    }
+}
+
+@media (width> 85em) {
+    section:nth-of-type(1) ul {
+        grid-auto-columns: 15em;
+        gap: 1.5em;
+    }
+}
+
+section:nth-of-type(1) ul::-webkit-scrollbar {
+    display: none;
+    /* scroll balk is onzichtbaar */
+}
+
+section:nth-of-type(1) ul li {
+    border-radius: 0.4em;
+    align-content: center;
+}
+
+/* afbeelding binnen li */
+section:nth-of-type(1) ul li img {
+    width: 100%;
+    background-color: var(--main-color);
+    border-radius: 0.4em;
+    padding: 2em;
+}
+
+/* naam van product */
+section:nth-of-type(1) ul h2,
+section:nth-of-type(1) ul p {
+    color: var(--secondarycolor-text);
+    text-transform: uppercase;
+    font-size: 0.8em;
+    letter-spacing: 0.03em;
+    padding: 0.7em 0 0 0;
+}
+
+/* in the same collection + view more & about this collection + go to collection */
+section:nth-of-type(1),
+section:nth-of-type(2) {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 4em 1.5em;
+}
+
+/* h2 (in the same collection + about this collection) */
+section:nth-of-type(1)>h2,
+section:nth-of-type(2)>h2 {
+    color: var(--secondarycolor-text);
+    font-size: 0.9em;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* go to collection + view more */
+section:nth-of-type(1)>a:nth-of-type(1),
+section:nth-of-type(2)>a:nth-of-type(1) {
+    color: var(--secondarycolor-text);
+    font-size: 0.9em;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* beide een hover achtergrondkleur */
+section:nth-of-type(1)>a:nth-of-type(1):hover,
+section:nth-of-type(2)>a:nth-of-type(1):hover {
+    background-color: var(--main-color);
+}
+
+/* ---- DERDE GEDEELTE VAN DE TWEEDE PAGINA ---- */
+
+/* container van de afbeelding + tekst */
+section:nth-of-type(2) a:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    width: 100%;
+    padding: 1.5em 0 0 0;
+    position: relative;
+    text-decoration: none;
+}
+
+/* afbeelding */
+section:nth-of-type(2) a:nth-of-type(2) img {
+    grid-column: 1 / 4;
+    width: 100%;
+    height: 30em;
+    object-fit: cover;
+
+    clip-path: polygon(2.12% 19.97%, 2.12% 84.29%, 9.8% 84.29%, 9.86% 93.49%, 19.43% 93.49%,
+            19.49% 84.29%, 23.78% 84.29%, 23.83% 89.15%, 37.03% 89.15%, 37.14% 93.49%,
+            63.36% 93.49%, 63.47% 89.15%, 76.67% 89.15%, 76.73% 84.29%, 81.01% 84.29%,
+            81.07% 93.49%, 90.65% 93.49%, 90.7% 84.29%, 98.39% 84.29%, 98.39% 19.97%,
+            90.7% 19.97%, 90.65% 10.76%, 81.07% 10.76%, 81.01% 19.97%, 76.73% 19.97%,
+            76.67% 15.1%, 63.47% 15.1%, 63.36% 10.76%, 37.14% 10.76%, 37.03% 15.1%,
+            23.83% 15.1%, 23.78% 19.97%, 19.49% 19.97%, 19.43% 10.76%, 9.86% 10.76%,
+            9.8% 19.97%);
+}
+
+/* tekst in dezelfde grid-cell als afbeelding */
+section:nth-of-type(2) a:nth-of-type(2) h2 {
+    grid-column: 2 / 3;
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+    z-index: 1;
+}
+
+/* specifieke stijlen */
+section:nth-of-type(2) a:nth-of-type(2) h2 {
+    font-family: "ark8-extralight", sans-serif;
+    color: var(--altijdwit);
+    text-transform: uppercase;
+    font-size: 4em;
+    font-weight: 200;
+    font-style: italic;
+    line-height: 0.83;
+    letter-spacing: -0.04em;
+
+    position: absolute;
+}
+
+section:nth-of-type(2) a:nth-of-type(2) p {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-self: center;
+    color: var(--color-mediumGrey);
+    font-size: 0.9em;
+}
+
+/* ---- WITTE VLAK DIE VAST STAAT OP DE PAGINA ---- */
+
+/* witte vlak */
+main>section:nth-of-type(3) {
+    background-color: var(--main-color);
+    padding: 1em;
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto auto auto;
+    gap: 0.8em;
+
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1;
+
+    border-top-left-radius: 0.5em;
+    border-top-right-radius: 0.5em;
+}
+
+/* witte vlak smaller */
+@media (width > 48em) {
+    main>section:nth-of-type(3) {
+        width: 50%;
+        justify-self: center;
+    }
+}
+
+@media (width > 85em) {
+
+    /* main in een grid, 3 columns */
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        padding-inline: 1.5em;
+    }
+
+    /* beide afbeeldingen */
+    main>img:first-of-type,
+    main>img:nth-of-type(2) {
+        grid-column: 2;
+        width: 100%;
+    }
+
+    /* witte vlak */
+    main>section:nth-of-type(3) {
+        grid-column: 3;
+        grid-row: 1 / 3;
+        /* zelfde effect, zonder span */
+        align-self: center;
+        justify-self: start;
+
+        position: static;
+        background-color: var(--main-color);
+        padding: 2em;
+        border-radius: 0.5em;
+
+        display: grid;
+        grid-template-columns: auto auto auto;
+        grid-template-rows: auto auto auto auto auto;
+        gap: 0.8em;
+        width: 100%;
+    }
+
+    /* overige sections en lijsten blijven onderaan */
+    main>ul,
+    main>section:nth-of-type(1),
+    main>section:nth-of-type(2) {
+        grid-column: 1 / -1;
+        justify-self: center;
+
+        list-style: none;
+    }
+
+    /* details verborgen op groot scherm */
+    summary {
+        display: none;
+    }
+}
+
+
+/* • edition of 100 */
+main>section:nth-of-type(3) p:nth-of-type(1) {
+    grid-column-start: 1;
+
+    width: fit-content;
+    /* zorgen dat alleen • edition of 100 een hightlight effect krijgt */
+    background-color: #FFF7E5;
+    color: #d8b15c;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.03em;
+}
+
+/* productnaam */
+main>section:nth-of-type(3) h2 {
+    grid-column-start: 1;
+    grid-column-end: 2;
+
+    color: var(--secondarycolor-text);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+/* prijs */
+main>section:nth-of-type(3) p:nth-of-type(2) {
+    grid-column-start: 3;
+    grid-column-end: 4;
+    justify-self: end;
+
+    color: var(--secondarycolor-text);
+    font-size: 0.9em;
+}
+
+
+/* buttons */
+main>section:nth-of-type(3) button {
+    background-color: var(--secondarycolor-text);
+    color: var(--main-color);
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+/* save button */
+main>section:nth-of-type(3) button:first-of-type {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row: 3;
+
+    justify-self: start;
+    width: 8em;
+    padding: 0.8em 0;
+
+    border-radius: 0.4em;
+}
+
+/* add to bag button */
+main>section:nth-of-type(3) button:last-of-type {
+    grid-column-start: 1;
+    grid-column-end: -1;
+    grid-row: 3;
+
+    justify-self: end;
+    width: 73%;
+
+    border-radius: 0.4em;
+}
+
+main>section:nth-of-type(3) button:first-of-type:hover,
+main>section:nth-of-type(3) button:last-of-type:hover {
+    background-color: var(--background-color);
+    color: var(--secondarycolor-text);
+}
+
+/* pay later with */
+main>section:nth-of-type(3) p:nth-of-type(3) {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: center;
+
+    color: var(--color-mediumGrey);
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+/* klarna */
+main>section:nth-of-type(3) p:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: center;
+
+    color: var(--secondarycolor-text);
+    font-family: "ark8-klarna", sans-serif;
+    text-transform: capitalize;
+}
+
+/* learn more */
+main>section:nth-of-type(3) a {
+    grid-column: 3;
+    grid-row: 4;
+    align-self: center;
+
+    color: var(--color-mediumGrey);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+/* footer meer omhoog zodat het het witte vlak niet hindert */
+footer {
+    padding: 0 1.5em 15em 1.5em;
+}
+
+/* footer weer omlaag want witte vlak is weg */
+@media (width > 85em) {
+    footer {
+        padding: 1.5em 1.5em;
+    }
+}

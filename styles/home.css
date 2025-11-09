@@ -1,0 +1,531 @@
+body {
+  background-color: var(--background-color);
+}
+
+h1,
+h2,
+p,
+a {
+  font-family: "ark8-regular", sans-serif;
+}
+
+/* --- EERSTE GEDEELTE VAN HOMEPAGINA --- */
+
+/* main */
+main section h2 {
+  color: var(--altijdwit);
+}
+
+/* drie hero afbeeldingen */
+main section:nth-of-type(1),
+main section:nth-of-type(2),
+main section:nth-of-type(3) {
+  position: relative;
+  height: 100vh;
+
+  display: grid;
+  grid-template-rows: 1fr 10em;
+  /* hoogte van de rijen */
+}
+
+main section:nth-of-type(1) img,
+main section:nth-of-type(2) img,
+main section:nth-of-type(3) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  grid-row-start: 1;
+  grid-row-end: 3;
+  grid-column-start: 1;
+}
+/* A krijgt styling als je óf over A hovert óf over H2 hovert */
+
+main > section:nth-of-type(1) > a:hover,
+main > section:nth-of-type(2) > a:hover,
+main > section:nth-of-type(3) > a:hover,
+main section:nth-of-type(1) h2:hover ~ a,
+main section:nth-of-type(2) h2:hover ~ a,
+main section:nth-of-type(3) h2:hover ~ a {
+  color: var(--secondarycolor-text);
+  background-color: var(--main-color);
+}
+
+
+/* titel in de afbeeldingen + link (shop all) */
+main>section:nth-of-type(1) h2,
+main>section:nth-of-type(2) h2,
+main>section:nth-of-type(3) h2 {
+  font-family: "ark8-extralight", sans-serif;
+  font-size: 4em;
+  max-width: 16ch;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  text-align: center;
+  font-weight: 100;
+
+  z-index: 2;
+
+  grid-row-start: 1;
+  grid-column-start: 1;
+
+  align-self: end;
+  justify-self: center;
+}
+
+@media (width > 60em) {
+
+  main>section:nth-of-type(1) h2,
+  main>section:nth-of-type(2) h2,
+  main>section:nth-of-type(3) h2 {
+    max-width: 25ch;
+  }
+}
+
+/* shop all */
+main section:nth-of-type(1) a,
+main section:nth-of-type(2) a,
+main section:nth-of-type(3) a {
+  color: var(--altijdwit);
+  text-decoration: underline;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+
+  grid-row-start: 2;
+  grid-column-start: 1;
+  z-index: 1;
+
+  align-self: start;
+  justify-self: center;
+}
+
+/* --- TWEEDE GEDEELTE VAN HOMEPAGINA --- */
+
+/* new */
+main>p:first-of-type {
+  color: var(--secondarycolor-text);
+  font-size: 0.82em;
+  font-weight: 100;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  float: left;
+  margin: 3em 0 0 1.5em;
+}
+
+/* discover */
+main>a:first-of-type {
+  color: var(--secondarycolor-text);
+  font-size: 0.82em;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+
+  float: right;
+  position: relative;
+  margin: 3em 1.5em 0 0;
+}
+
+main>a:first-of-type:hover {
+  background-color: var(--main-color);
+}
+
+/* kleding items & afbeeldingen in een grid */
+main section ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  padding: 7em 1em 0 1em;
+  width: 100%;
+  list-style: none;
+}
+
+@media (width > 48em) {
+  main section ul {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (width > 85em) {
+  main section ul {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+main section ul li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  align-items: flex-start;
+}
+
+/* afbeeldingen in een grid */
+main section ul li img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* als je over de img hovered dan krijgt de tekst een highlighted kleur */
+main section ul li:nth-of-type(1):hover p:nth-of-type(1) {
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+}
+
+main section ul li:nth-of-type(1):hover p:nth-of-type(2) {
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+}
+
+
+/* alle p's van de kledingitems */
+main section ul li p {
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--secondarycolor-text);
+}
+
+
+/* --- DERDE GEDEELTE VAN HOMEPAGINA --- */
+
+/* explore ark/8 + filteren */
+main aside h2 {
+  position: absolute;
+  /* alleen "explore ark/8 blijft staan" */
+  padding: 0.5em;
+
+  color: var(--secondarycolor-text);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+main aside:nth-of-type(1) {
+  padding: 4em 1em 3em 1em;
+  overflow-x: auto;
+  /* horizontaal scrollen */
+}
+
+@media (width > 48em) {
+  main aside {
+    justify-items: center;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+  /* de scrollbar is nu onzichtbaar */
+}
+
+main aside ul {
+  list-style: none;
+  display: flex;
+
+  gap: 0.8em;
+  /* ruimte tussen de li's */
+  padding: 3em 0 0 0.5em;
+  width: max-content;
+  /* zo breed als de inhoud */
+}
+
+main aside ul li a:hover {
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+main aside ul li a {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  /* afstand img en tekst */
+  padding: 0.2em 0.7em;
+
+  border-radius: 0.4em;
+  background-color: var(--main-color);
+
+  color: var(--secondarycolor-text);
+  font-family: "ark8-semilight", sans-serif;
+  font-size: 1.3em;
+  text-transform: capitalize;
+  text-decoration: none;
+}
+
+main aside ul li img {
+  width: 1.5em;
+}
+
+/* --- VIERDE GEDEELTE VAN HOMEPAGINA --- */
+
+main>section:nth-of-type(5) {
+  padding-inline: 1.5em;
+  /* boven, rechts, onder, links */
+}
+
+/* latest journal entries */
+main>section:nth-of-type(5)>h2 {
+  padding: 0.5em 0 0 0;
+
+  color: var(--color-text-darkgrey);
+  font-size: 0.9em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.55;
+}
+
+/* /1 */
+main section:nth-of-type(5) h2 em {
+  color: var(--hover-color);
+  font-style: normal;
+  /* zo word die niet italic */
+}
+
+/* image */
+main section:nth-of-type(5) img {
+  width: 100%;
+  padding: 1.5em 0 1em 0;
+}
+
+/* Culture Canvas: Sam Lake */
+main>section:nth-of-type(5)>a:nth-of-type(2) {
+  color: var(--color-text-darkgrey);
+  font-family: "ark8-semilight", sans-serif;
+  font-size: 1.35em;
+}
+
+/* zorgt ervoor dat als je op de afbeelding hovered de a een achtergrond kleur krijgt */
+main> section:nth-of-type(5):hover>a:nth-of-type(2) {
+  background-color: var(--main-color);
+}
+
+/* [NEW] */
+main section:nth-of-type(5) a:nth-of-type(3) {
+  color: var(--hover-color);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1em 0;
+}
+
+/* tekst onder Culture Canvas: Sam Lake */
+main section:nth-of-type(5) a:nth-of-type(4) {
+  display: block;
+  width: 85%;
+  color: var(--color-text-darkgrey);
+  text-decoration: none;
+  padding: 1em 0 1em 0;
+  line-height: 1.5;
+}
+
+/* datum */
+main section:nth-of-type(5) a:nth-of-type(5) {
+  padding: 1.5em 0;
+  color: var(--color-text-darkgrey);
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+/* view all articles button */
+main section:nth-of-type(5) button {
+  display: grid;
+  justify-self: center;
+
+  font-family: "ark8-regular", sans-serif;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+  border: none;
+  border-radius: 0.4em;
+
+  padding: 0.75em 0;
+  width: 95%;
+  max-width: 32em;
+
+  cursor: pointer;
+  margin: 2em auto 7em auto;
+}
+
+main section:nth-of-type(5) button:hover {
+  background-color: var(--main-color);
+  color: var(--secondarycolor-text);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (width> 48em) {
+  main>section:nth-of-type(5) {
+    display: grid;
+    grid-template-columns: 1fr 32em 1fr;
+  }
+
+  main>section:nth-of-type(5)>* {
+    grid-column-start: 2;
+  }
+
+  main>section:nth-of-type(5) h2 {
+    justify-self: center;
+  }
+
+  main>section:nth-of-type(5) a:nth-of-type(n) {
+    /* sanne gedaan, zijn fout */
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  main>section:nth-of-type(5) a:nth-of-type(1) {
+    grid-column-start: 1;
+    grid-column-end: 4;
+  }
+}
+
+/* --- VIJFDE GEDEELTE VAN HOMEPAGINA --- */
+
+section:nth-of-type(6) {
+  display: grid;
+  grid-template-columns: 1fr minmax(24em, 1fr) 1fr;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  position: relative;
+  row-gap: .5em;
+}
+
+section:nth-of-type(6) img {
+  grid-column: 1 / 4;
+  grid-row: 1 / 7;
+  width: 100%;
+  clip-path: polygon(2.12% 19.97%, 2.12% 84.29%, 9.8% 84.29%, 9.86% 93.49%, 19.43% 93.49%,
+      19.49% 84.29%, 23.78% 84.29%, 23.83% 89.15%, 37.03% 89.15%, 37.14% 93.49%,
+      63.36% 93.49%, 63.47% 89.15%, 76.67% 89.15%, 76.73% 84.29%, 81.01% 84.29%,
+      81.07% 93.49%, 90.65% 93.49%, 90.7% 84.29%, 98.39% 84.29%, 98.39% 19.97%,
+      90.7% 19.97%, 90.65% 10.76%, 81.07% 10.76%, 81.01% 19.97%, 76.73% 19.97%,
+      76.67% 15.1%, 63.47% 15.1%, 63.36% 10.76%, 37.14% 10.76%, 37.03% 15.1%,
+      23.83% 15.1%, 23.78% 19.97%, 19.49% 19.97%, 19.43% 10.76%, 9.86% 10.76%,
+      9.8% 19.97%);
+  z-index: 0;
+}
+
+/* 
+@media (width> 60em) {
+  section:nth-of-type(6) {
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+@media (width> 85em) {
+  section:nth-of-type(6) {
+    width: 80%;
+    justify-self: center;
+  }
+} */
+
+/* be a part of our worlds */
+main section:nth-of-type(6) h2 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+
+  z-index: 1;
+  font-family: "ark8-regular", sans-serif;
+  color: var(--altijdwit);
+  font-size: 0.75em;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.2em;
+}
+
+/* p, lange tekst */
+main section:nth-of-type(6) p:nth-of-type(1) {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  padding: .5em 0 0 0;
+  text-align: center;
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  font-family: "ark8-semilight", sans-serif;
+  color: var(--altijdwit);
+  font-size: 1.2em;
+  line-height: 1.1;
+}
+
+/* formulier */
+main section:nth-of-type(6) form {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+  z-index: 1;
+}
+
+/* main section:nth-of-type(6) form {
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+    z-index: 1;
+    background-color: var(--altijdwit);
+    border-radius: 0.4em;
+  } */
+
+/* email veld */
+main section:nth-of-type(6) form input[type="email"] {
+  width: 100%;
+
+  font-size: 0.9em;
+  font-family: "ark8-regular", sans-serif;
+  background-color: var(--background-color);
+  color: var(--color-mediumGrey);
+  border: none;
+  border-radius: 0.4em;
+  outline: none;
+
+  padding: 0.9em 1em;
+
+  z-index: 1;
+}
+
+/* zodat er standaard "email" in het email veld staat */
+main section:nth-of-type(6) form input::placeholder {
+  color: var(--color-mediumGrey);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.95em;
+}
+
+/* confirm button */
+main section:nth-of-type(6) button {
+  grid-column: 2;
+  grid-row: 5 / 6;
+  
+  width: 100%;
+  padding: 1.2em 2em;
+
+  font-family: "ark8-regular", sans-serif;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  background-color: var(--secondarycolor-text);
+  color: var(--main-color);
+  border-radius: 0.4em;
+  border: none;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+
+main section:nth-of-type(6) button:hover {
+  background-color: var(--background-color);
+  color: var(--secondarycolor-text);
+  transition: background-color 200ms ease, color 200ms ease;
+  cursor: pointer;
+}
+
+.register {
+  fill: var(--altijdwit);
+}
